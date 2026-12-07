@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sahithi &amp; Manoj · Wedding Invitation · 10.02.2027</title>
 <meta name="theme-color" content="#641B2E">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23FFD166' d='M32 56S8 42 8 24C8 13 21 7 32 18C43 7 56 13 56 24C56 42 32 56 32 56Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
@@ -258,7 +257,7 @@ footer.main-footer h2{color:var(--gold)}
 .names{font-family:var(--serif);font-size:clamp(2.2rem,9vw,4.4rem);color:var(--gold);margin-top:.4em;text-shadow:0 2px 12px rgba(199,167,108,0.13);}
 .date2{font:500 clamp(1.05rem,3.6vw,1.3rem) var(--sans);letter-spacing:.4em;margin-top:.4em;padding-left:.4em}
 .player{width:min(1100px,100% - 2*var(--pad));margin:clamp(44px,7vw,80px) auto 0;border:2px solid var(--gold);padding:clamp(8px,1.4vw,16px);background:rgba(35,41,70,0.92);border-radius:18px;box-shadow:0 2px 18px rgba(199,167,108,0.10);}
-.player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000;border-radius:12px;}
+.player video{width:100%;aspect-ratio:16/9;background:#000;object-fit:cover;border-radius:12px;}
 .vmiss{display:none;font-family:var(--serif);font-style:italic;color:var(--blush);margin-top:1rem}
 footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,4vw,2rem);color:var(--blush);max-width:24em;margin:clamp(44px,7vw,80px) auto 0;padding:0 var(--pad);text-shadow:0 1px 8px rgba(246,231,216,0.10);}
 
@@ -292,37 +291,10 @@ footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:c
   text-decoration:none;
   transition:background .25s, color .25s;
 }
-
-
-
-
 .dev-btn:hover{
   background:var(--gold);
   color:#000;
 }
-@media (max-width:640px){
-  .dev-btn{
-    padding:6px 10px;
-    font-size:.55rem;
-    letter-spacing:.1em;
-  }
-  .dev-video-wrap{
-    aspect-ratio:2 / 1; /* Slightly taller on narrow phones so the video remains visible */
-  }
-}
-.dev-video-wrap{
-  width:100%;
-  margin:0;
-  padding:0;
-  aspect-ratio:3 / 1;
-  border:0;
-  border-radius:0;
-  box-shadow:none;
-  overflow:hidden;
-}
-
-
-
 .dev-video-wrap{
   width:100%;
   margin:0;
@@ -337,9 +309,90 @@ footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:c
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:center 30%; /* Change from 'center center' to 'center 75%' or 'center bottom' */
+  object-position:center 75%;
   opacity:0.45;
   display:block;
+}
+@media (max-width:640px){
+  .dev-btn{
+    padding:6px 10px;
+    font-size:.55rem;
+    letter-spacing:.1em;
+  }
+  .dev-video-wrap{
+    aspect-ratio:2 / 1;
+  }
+}
+
+/* ===== INTERACTIVE DRAGGABLE  AVATARS (COUNTDOWN TO FOOTER) ===== */
+.avatar-stage{
+  position:fixed;
+  inset:0;
+  z-index:45;
+  pointer-events:none;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .35s ease, visibility .35s ease;
+}
+.avatar-stage.active{
+  opacity:1;
+  visibility:visible;
+}
+.couple-avatar{
+  position:fixed;
+  left:0;
+  top:0;
+  width:clamp(148px, 28vw, 216px);
+  aspect-ratio:1 / 1;
+  pointer-events:auto;
+  cursor:grab;
+  touch-action:none;
+  user-select:none;
+  filter:drop-shadow(0 8px 18px rgba(0,0,0,.35));
+  transition:transform .2s cubic-bezier(.22,1,.36,1), opacity .25s ease;
+  will-change:left, top;
+}
+.couple-avatar:active{
+  cursor:grabbing;
+  transform:scale(1.07);
+}
+.couple-avatar img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  pointer-events:none;
+}
+.couple-avatar.hidden{
+  opacity:0;
+  pointer-events:none;
+  transform:scale(0.6);
+}
+.pair-avatar{
+  width:clamp(208px, 40vw, 304px);
+}
+
+
+
+.separate-btn{
+  position:absolute;
+  top:-4px;
+  right:-4px;
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  border:1.5px solid var(--gold);
+  background:var(--navy);
+  color:var(--gold);
+  font-size:.7rem;
+  line-height:1;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  box-shadow:0 2px 8px rgba(0,0,0,.3);
+}
+.separate-btn:hover{
+  background:var(--gold);
+  color:var(--navy);
 }
 
 /* ===== SEND CONGRATS BUTTON (VISIBLE ONLY IN HERO & GALLERY) ===== */
@@ -482,14 +535,8 @@ footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:c
     <div class="date2 rv">10 • 02 • 2027</div>
   </div>
   <div class="player rv">
-    <iframe
-      src="https://www.youtube-nocookie.com/embed/h1fyS43iVQU?rel=0"
-      title="Sahithi and Manoj wedding video"
-      loading="lazy"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen>
-    </iframe>
+    <!-- REPLACE: CFG.video (your own MP4 file) and CFG.poster -->
+    <video id="vid" controls playsinline preload="none"></video>
   </div>
   <p class="vmiss" id="vmiss">Our video will appear here soon.</p>
   <p class="quote rv">Two souls, one destiny, and a lifetime of beautiful memories.</p>
@@ -504,6 +551,20 @@ footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:c
     <video id="devVid" src="footer.mp4" autoplay loop muted playsinline preload="metadata"></video>
   </div>
 </section>
+
+<!-- ===== INTERACTIVE DRAGGABLE COUPLE AVATARS ===== -->
+<div id="avatarStage" class="avatar-stage" aria-hidden="true">
+  <div id="brideAvatar" class="couple-avatar" title="Drag Sahithi">
+    <img src="bride.png" alt="Sahithi avatar" draggable="false">
+  </div>
+  <div id="groomAvatar" class="couple-avatar" title="Drag Manoj">
+    <img src="groom.png" alt="Manoj avatar" draggable="false">
+  </div>
+  <div id="pairAvatar" class="couple-avatar pair-avatar hidden" title="Drag together or double-tap to separate">
+    <img src="pair.png" alt="Sahithi &amp; Manoj together" draggable="false">
+    <button type="button" id="separateBtn" class="separate-btn" aria-label="Separate avatars">✕</button>
+  </div>
+</div>
 
 <button id="congratsBtn" class="show" type="button" aria-label="Send congratulations">SEND CONGRATS</button>
 <button id="toTop" aria-label="Back to top">↑</button>
@@ -624,6 +685,176 @@ function sendCongrats() {
 }
 congratsBtn.addEventListener('click', sendCongrats);
 
+/* ===== DRAGGABLE BRIDE & GROOM AVATARS (COUNTDOWN TO FOOTER) === */
+(() => {
+  const stage = $('#avatarStage');
+  const brideEl = $('#brideAvatar');
+  const groomEl = $('#groomAvatar');
+  const pairEl = $('#pairAvatar');
+  const separateBtn = $('#separateBtn');
+  const startSec = $('#when');
+  const endSec = $('footer.main-footer');
+
+  if (!stage || !startSec || !endSec) return;
+
+  let isPaired = false;
+  let initialized = false;
+
+  const pos = {
+    bride: { x: 24, y: 0 },
+    groom: { x: 0, y: 0 },
+    pair:  { x: 0, y: 0 }
+  };
+
+  function getVerticalBounds(elHeight) {
+    const startRect = startSec.getBoundingClientRect();
+    const endRect = endSec.getBoundingClientRect();
+    const minY = Math.max(12, startRect.top + 12);
+    const maxY = Math.min(window.innerHeight - elHeight - 12, endRect.bottom - elHeight - 12);
+    return { minY, maxY: Math.max(minY, maxY) };
+  }
+
+  function clampPosition(el, x, y) {
+    const w = el.offsetWidth || 84;
+    const h = el.offsetHeight || 84;
+    const { minY, maxY } = getVerticalBounds(h);
+    return {
+      x: Math.max(8, Math.min(window.innerWidth - w - 8, x)),
+      y: Math.max(minY, Math.min(maxY, y))
+    };
+  }
+
+  function renderPositions() {
+    if (!isPaired) {
+      pos.bride = clampPosition(brideEl, pos.bride.x, pos.bride.y);
+      pos.groom = clampPosition(groomEl, pos.groom.x, pos.groom.y);
+      brideEl.style.left = `${pos.bride.x}px`;
+      brideEl.style.top  = `${pos.bride.y}px`;
+      groomEl.style.left = `${pos.groom.x}px`;
+      groomEl.style.top  = `${pos.groom.y}px`;
+    } else {
+      pos.pair = clampPosition(pairEl, pos.pair.x, pos.pair.y);
+      pairEl.style.left = `${pos.pair.x}px`;
+      pairEl.style.top  = `${pos.pair.y}px`;
+    }
+  }
+
+  function updateVisibility() {
+    const startRect = startSec.getBoundingClientRect();
+    const endRect = endSec.getBoundingClientRect();
+    const inRange = startRect.top < window.innerHeight * 0.78 && endRect.bottom > 80;
+
+    stage.classList.toggle('active', inRange);
+
+    if (inRange) {
+      if (!initialized) {
+        const gw = groomEl.offsetWidth || 84;
+        const bh = brideEl.offsetHeight || 84;
+        const { minY, maxY } = getVerticalBounds(bh);
+        const startY = Math.min(maxY, Math.max(minY, window.innerHeight * 0.55));
+        pos.bride = { x: 20, y: startY };
+        pos.groom = { x: window.innerWidth - gw - 20, y: startY };
+        initialized = true;
+      }
+      renderPositions();
+    }
+  }
+
+  function mergeAvatars() {
+    if (isPaired) return;
+    isPaired = true;
+
+    const midX = (pos.bride.x + pos.groom.x) / 2;
+    const midY = (pos.bride.y + pos.groom.y) / 2;
+
+    brideEl.classList.add('hidden');
+    groomEl.classList.add('hidden');
+    pairEl.classList.remove('hidden');
+
+    pos.pair = clampPosition(pairEl, midX - 15, midY - 15);
+    renderPositions();
+
+    sendCongrats();
+  }
+
+  function separateAvatars() {
+    if (!isPaired) return;
+    isPaired = false;
+
+    const pw = pairEl.offsetWidth || 120;
+    const bw = brideEl.offsetWidth || 84;
+    const centerX = pos.pair.x + pw / 2;
+
+    pairEl.classList.add('hidden');
+    brideEl.classList.remove('hidden');
+    groomEl.classList.remove('hidden');
+
+    pos.bride = clampPosition(brideEl, centerX - bw - 18, pos.pair.y);
+    pos.groom = clampPosition(groomEl, centerX + 18, pos.pair.y);
+    renderPositions();
+  }
+
+  function checkCollision() {
+    if (isPaired) return;
+    const bRect = brideEl.getBoundingClientRect();
+    const gRect = groomEl.getBoundingClientRect();
+    const dx = (bRect.left + bRect.width / 2) - (gRect.left + gRect.width / 2);
+    const dy = (bRect.top + bRect.height / 2) - (gRect.top + gRect.height / 2);
+    const distance = Math.hypot(dx, dy);
+    const mergeThreshold = (bRect.width + gRect.width) * 0.36;
+
+    if (distance < mergeThreshold) {
+      mergeAvatars();
+    }
+  }
+
+  function makeDraggable(el, key) {
+    let dragging = false;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    el.addEventListener('pointerdown', e => {
+      if (e.target === separateBtn) return;
+      dragging = true;
+      el.setPointerCapture(e.pointerId);
+      const rect = el.getBoundingClientRect();
+      offsetX = e.clientX - rect.left;
+      offsetY = e.clientY - rect.top;
+    });
+
+    el.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const next = clampPosition(el, e.clientX - offsetX, e.clientY - offsetY);
+      pos[key] = next;
+      el.style.left = `${next.x}px`;
+      el.style.top  = `${next.y}px`;
+      if (!isPaired) checkCollision();
+    });
+
+    const stopDrag = e => {
+      if (!dragging) return;
+      dragging = false;
+      if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
+    };
+    el.addEventListener('pointerup', stopDrag);
+    el.addEventListener('pointercancel', stopDrag);
+  }
+
+  makeDraggable(brideEl, 'bride');
+  makeDraggable(groomEl, 'groom');
+  makeDraggable(pairEl, 'pair');
+
+  separateBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    separateAvatars();
+  });
+  pairEl.addEventListener('dblclick', separateAvatars);
+
+  window.addEventListener('scroll', updateVisibility, { passive: true });
+  window.addEventListener('resize', updateVisibility, { passive: true });
+  updateVisibility();
+})();
+
 /* ===== SCROLL FADE-IN + BACK TO TOP =========================== */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 $$('.rv').forEach(el => io.observe(el));
@@ -631,7 +862,10 @@ const toTop = $('#toTop');
 addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > innerHeight), { passive: true });
 toTop.addEventListener('click', () => scrollTo({ top: 0 }));
 
-
+/* ===== FOOTER VIDEO (self-hosted MP4, lazy, no autoplay) ====== */
+const vid = $('#vid');
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { vid.poster = CFG.poster; vid.src = CFG.video; o.disconnect(); } }, { rootMargin: '400px' }).observe(vid);
+vid.addEventListener('error', () => { $('#vmiss').style.display = 'block'; });
 </script>
 </body>
 </html>
