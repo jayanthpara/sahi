@@ -77,7 +77,6 @@ body.invitation-lock{overflow:hidden!important}
   transition:transform 1.1s cubic-bezier(.77,0,.175,1), opacity .5s ease .5s;
 }
 
-/* Fixed double-dot typo & added outward swipe for scroll rods */
 .scroll-scroll::before,
 .scroll-scroll::after{
   content:"";
@@ -252,18 +251,125 @@ body.revealed .hint{opacity:1;}
 @media (max-width:560px){.grid{grid-template-columns:1fr 1fr}.grid .photo:nth-child(2){margin-top:0;aspect-ratio:4/5}}
 
 /* ===== 5. FOOTER (full wedding video) ===== */
-footer{background:linear-gradient(120deg,var(--navy) 80%,var(--gold) 100%);color:var(--ivory);text-align:center;padding:clamp(80px,12vw,140px) 0 calc(54px + env(safe-area-inset-bottom));box-shadow:0 -2px 24px rgba(35,41,70,0.10);}
-footer .top{padding:0 var(--pad)}
-footer h2{color:var(--gold)}
+footer.main-footer{background:linear-gradient(120deg,var(--navy) 80%,var(--gold) 100%);color:var(--ivory);text-align:center;padding:clamp(80px,12vw,140px) 0 clamp(54px,8vw,80px);box-shadow:0 -2px 24px rgba(35,41,70,0.10);}
+footer.main-footer .top{padding:0 var(--pad)}
+footer.main-footer h2{color:var(--gold)}
 .names{font-family:var(--serif);font-size:clamp(2.2rem,9vw,4.4rem);color:var(--gold);margin-top:.4em;text-shadow:0 2px 12px rgba(199,167,108,0.13);}
 .date2{font:500 clamp(1.05rem,3.6vw,1.3rem) var(--sans);letter-spacing:.4em;margin-top:.4em;padding-left:.4em}
 .player{width:min(1100px,100% - 2*var(--pad));margin:clamp(44px,7vw,80px) auto 0;border:2px solid var(--gold);padding:clamp(8px,1.4vw,16px);background:rgba(35,41,70,0.92);border-radius:18px;box-shadow:0 2px 18px rgba(199,167,108,0.10);}
 .player video{width:100%;aspect-ratio:16/9;background:#000;object-fit:cover;border-radius:12px;}
 .vmiss{display:none;font-family:var(--serif);font-style:italic;color:var(--blush);margin-top:1rem}
-footer .quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,4vw,2rem);color:var(--blush);max-width:24em;margin:clamp(44px,7vw,80px) auto 0;padding:0 var(--pad);text-shadow:0 1px 8px rgba(246,231,216,0.10);}
-#congratsBtn{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));z-index:51;min-height:48px;padding:0 18px;border:1.5px solid var(--gold);border-radius:24px;background:var(--ivory);color:var(--navy);font:500 .72rem var(--sans);letter-spacing:.12em;cursor:pointer;box-shadow:0 6px 24px rgba(35,41,70,.18);transition:transform .25s,background .25s,color .25s;}
-#congratsBtn:hover{transform:translateY(-3px);background:var(--gold);color:var(--navy);}
-#congratsBtn:active{transform:translateY(0) scale(.97);}
+footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,4vw,2rem);color:var(--blush);max-width:24em;margin:clamp(44px,7vw,80px) auto 0;padding:0 var(--pad);text-shadow:0 1px 8px rgba(246,231,216,0.10);}
+
+/* ===== 6. DEVELOPER FOOTER SECTION ===== */
+.dev-footer{
+  position:relative;
+  width:100%;
+  margin:0;
+  padding:0;
+  border:0;
+  background:#0f1012;
+  overflow:hidden;
+}
+.dev-btn{
+  position:absolute;
+  top:0;
+  right:0;
+  z-index:2;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin:0;
+  padding:12px 18px;
+  border:none;
+  border-radius:0;
+  background:#000;
+  color:var(--gold);
+  font:500 clamp(.68rem,1.8vw,.78rem) var(--sans);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  text-decoration:none;
+  transition:background .25s, color .25s;
+}
+
+
+
+
+.dev-btn:hover{
+  background:var(--gold);
+  color:#000;
+}
+@media (max-width:640px){
+  .dev-btn{
+    padding:6px 10px;
+    font-size:.55rem;
+    letter-spacing:.1em;
+  }
+  .dev-video-wrap{
+    aspect-ratio:2 / 1; /* Slightly taller on narrow phones so the video remains visible */
+  }
+}
+.dev-video-wrap{
+  width:100%;
+  margin:0;
+  padding:0;
+  aspect-ratio:3 / 1;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  overflow:hidden;
+}
+
+
+
+.dev-video-wrap{
+  width:100%;
+  margin:0;
+  padding:0;
+  aspect-ratio:3 / 1;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  overflow:hidden;
+}
+.dev-video-wrap video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 30%; /* Change from 'center center' to 'center 75%' or 'center bottom' */
+  opacity:0.45;
+  display:block;
+}
+
+/* ===== SEND CONGRATS BUTTON (VISIBLE ONLY IN HERO & GALLERY) ===== */
+#congratsBtn{
+  position:fixed;
+  left:max(14px,env(safe-area-inset-left));
+  bottom:max(18px,env(safe-area-inset-bottom));
+  z-index:51;
+  min-height:48px;
+  padding:0 18px;
+  border:1.5px solid var(--gold);
+  border-radius:24px;
+  background:var(--ivory);
+  color:var(--navy);
+  font:500 .72rem var(--sans);
+  letter-spacing:.12em;
+  cursor:pointer;
+  box-shadow:0 6px 24px rgba(35,41,70,.18);
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(12px);
+  transition:opacity .35s ease, transform .25s ease, background .25s ease, color .25s ease;
+}
+#congratsBtn.show{
+  opacity:1;
+  pointer-events:auto;
+  transform:translateY(0);
+}
+#congratsBtn.show:hover{transform:translateY(-3px);background:var(--gold);color:var(--navy);}
+#congratsBtn.show:active{transform:translateY(0) scale(.97);}
+
 .flower-layer{position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:none;}
 .flower{--size:26px;position:absolute;top:-60px;width:var(--size);height:var(--size);animation:flower-fall var(--fall-duration,4.8s) linear var(--fall-delay,0s) forwards;filter:drop-shadow(0 3px 5px rgba(35,41,70,.12));}
 .flower i{position:absolute;left:50%;top:50%;width:46%;height:46%;border-radius:50% 50% 45% 45%;background:var(--petal,var(--ivory));transform-origin:50% 50%;}
@@ -368,7 +474,7 @@ footer .quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,
 </main>
 
 <!-- ===== 5. FOOTER WITH FULL WEDDING VIDEO ===== -->
-<footer>
+<footer class="main-footer">
   <div class="top">
     <h2 class="rv">We Can't Wait to Celebrate With You!</h2>
     <div class="names rv" data-t="names"></div>
@@ -382,7 +488,17 @@ footer .quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,
   <p class="quote rv">Two souls, one destiny, and a lifetime of beautiful memories.</p>
 </footer>
 
-<button id="congratsBtn" type="button" aria-label="Send congratulations">SEND CONGRATS</button>
+<!-- ===== 6. DEVELOPER FOOTER (LOOPING VIDEO) ===== -->
+<section class="dev-footer" aria-label="Developer section">
+  <a class="dev-btn" href="https://jayanthpara.vercel.app" target="_blank" rel="noopener noreferrer">
+    Developer : Jayanth Para
+  </a>
+  <div class="dev-video-wrap">
+    <video id="devVid" src="footer.mp4" autoplay loop muted playsinline preload="metadata"></video>
+  </div>
+</section>
+
+<button id="congratsBtn" class="show" type="button" aria-label="Send congratulations">SEND CONGRATS</button>
 <button id="toTop" aria-label="Back to top">↑</button>
 
 <script>
@@ -454,8 +570,23 @@ openInvitation.addEventListener('click', () => {
   }, 1300);
 });
 
-/* ===== SEND CONGRATS: FALLING FLOWERS ======================== */
+/* ===== SEND CONGRATS: FALLING FLOWERS & SECTION VISIBILITY ==== */
 const congratsBtn = $('#congratsBtn');
+const visibleSections = new Set();
+
+const congratsObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) visibleSections.add(entry.target.id);
+    else visibleSections.delete(entry.target.id);
+  });
+  congratsBtn.classList.toggle('show', visibleSections.size > 0);
+}, { threshold: 0.15 });
+
+['hero', 'gallery'].forEach(id => {
+  const sec = document.getElementById(id);
+  if (sec) congratsObserver.observe(sec);
+});
+
 function sendCongrats() {
   const existing = $('.flower-layer');
   if (existing) existing.remove();
