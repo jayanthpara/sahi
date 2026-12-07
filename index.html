@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sahithi &amp; Manoj · Wedding Invitation · 10.02.2027</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23FFD166' d='M32 56 8 32C-5 19 6 4 21 10c5 2 9 6 11 11 2-5 6-9 11-11 15-6 26 9 13 22Z'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#641B2E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -257,7 +258,7 @@ footer.main-footer h2{color:var(--gold)}
 .names{font-family:var(--serif);font-size:clamp(2.2rem,9vw,4.4rem);color:var(--gold);margin-top:.4em;text-shadow:0 2px 12px rgba(199,167,108,0.13);}
 .date2{font:500 clamp(1.05rem,3.6vw,1.3rem) var(--sans);letter-spacing:.4em;margin-top:.4em;padding-left:.4em}
 .player{width:min(1100px,100% - 2*var(--pad));margin:clamp(44px,7vw,80px) auto 0;border:2px solid var(--gold);padding:clamp(8px,1.4vw,16px);background:rgba(35,41,70,0.92);border-radius:18px;box-shadow:0 2px 18px rgba(199,167,108,0.10);}
-.player video{width:100%;aspect-ratio:16/9;background:#000;object-fit:cover;border-radius:12px;}
+.player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000;border-radius:12px;}
 .vmiss{display:none;font-family:var(--serif);font-style:italic;color:var(--blush);margin-top:1rem}
 footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,4vw,2rem);color:var(--blush);max-width:24em;margin:clamp(44px,7vw,80px) auto 0;padding:0 var(--pad);text-shadow:0 1px 8px rgba(246,231,216,0.10);}
 
@@ -325,6 +326,7 @@ footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:c
 }
 
 /* ===== INTERACTIVE DRAGGABLE  AVATARS (COUNTDOWN TO FOOTER) ===== */
+/* ===== INTERACTIVE DRAGGABLE COUPLE AVATARS (COUNTDOWN TO FOOTER) ===== */
 .avatar-stage{
   position:fixed;
   inset:0;
@@ -342,7 +344,7 @@ footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:c
   position:fixed;
   left:0;
   top:0;
-  width:clamp(148px, 28vw, 216px);
+  width:clamp(165px, 56vw, 432px);
   aspect-ratio:1 / 1;
   pointer-events:auto;
   cursor:grab;
@@ -368,22 +370,19 @@ footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:c
   transform:scale(0.6);
 }
 .pair-avatar{
-  width:clamp(208px, 40vw, 304px);
+  width:clamp(240px, 80vw, 608px);
 }
-
-
-
 .separate-btn{
   position:absolute;
-  top:-4px;
-  right:-4px;
-  width:24px;
-  height:24px;
+  top:6px;
+  right:6px;
+  width:32px;
+  height:32px;
   border-radius:50%;
   border:1.5px solid var(--gold);
   background:var(--navy);
   color:var(--gold);
-  font-size:.7rem;
+  font-size:.85rem;
   line-height:1;
   display:grid;
   place-items:center;
@@ -394,7 +393,6 @@ footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:c
   background:var(--gold);
   color:var(--navy);
 }
-
 /* ===== SEND CONGRATS BUTTON (VISIBLE ONLY IN HERO & GALLERY) ===== */
 #congratsBtn{
   position:fixed;
@@ -535,8 +533,14 @@ footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:c
     <div class="date2 rv">10 • 02 • 2027</div>
   </div>
   <div class="player rv">
-    <!-- REPLACE: CFG.video (your own MP4 file) and CFG.poster -->
-    <video id="vid" controls playsinline preload="none"></video>
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/h1fyS43iVQU?rel=0"
+      title="Sahithi and Manoj wedding video"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen>
+    </iframe>
   </div>
   <p class="vmiss" id="vmiss">Our video will appear here soon.</p>
   <p class="quote rv">Two souls, one destiny, and a lifetime of beautiful memories.</p>
@@ -862,10 +866,7 @@ const toTop = $('#toTop');
 addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > innerHeight), { passive: true });
 toTop.addEventListener('click', () => scrollTo({ top: 0 }));
 
-/* ===== FOOTER VIDEO (self-hosted MP4, lazy, no autoplay) ====== */
-const vid = $('#vid');
-new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { vid.poster = CFG.poster; vid.src = CFG.video; o.disconnect(); } }, { rootMargin: '400px' }).observe(vid);
-vid.addEventListener('error', () => { $('#vmiss').style.display = 'block'; });
+
 </script>
 </body>
 </html>
