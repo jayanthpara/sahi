@@ -15,6 +15,8 @@
   --navy:#232946; --gold:#C7A76C; --ivory:#F9F6F2; --blush:#F6E7D8; --charcoal:#181A1B;
   --serif:'Playfair Display',Georgia,serif; --sans:'Montserrat',system-ui,sans-serif;
   --pad:clamp(24px,6vw,90px); --max:1100px;
+  --avatar-scale-pc: 60;
+  --avatar-scale-mobile: 25;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:hidden}
@@ -242,8 +244,8 @@ body.revealed .hint{opacity:1;}
 .details dl{display:grid;grid-template-columns:5.5em 1fr;gap:1em 1em;font-family:var(--serif);font-size:clamp(1.1rem,3.6vw,1.3rem)}
 .details dt{font:400 .75rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#8B1E32;padding-top:.5em}
 .details dd{overflow-wrap:anywhere}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:2rem}
-.btns .btn{flex:1 1 180px}
+.btns{display:flex;flex-wrap:nowrap;gap:12px;margin-top:2rem}
+.btns .btn{flex:1 1 0;min-width:0;padding-inline:.4em;font-size:clamp(.56rem,2.4vw,.74rem);letter-spacing:.04em;white-space:nowrap}
 
 /* ===== 4. GALLERY ===== */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2vw,20px);margin-top:clamp(36px,6vw,64px)}
@@ -325,9 +327,6 @@ footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:c
   }
 }
 
-/* ===== INTERACTIVE DRAGGABLE  AVATARS (COUNTDOWN TO FOOTER) ===== */
-/* ===== INTERACTIVE DRAGGABLE COUPLE AVATARS (COUNTDOWN TO FOOTER) ===== */
-/* ===== INTERACTIVE DRAGGABLE COUPLE AVATARS (COUNTDOWN TO FOOTER) ===== */
 /* ===== INTERACTIVE DRAGGABLE COUPLE AVATARS (COUNTDOWN TO FOOTER) ===== */
 .avatar-stage{
   position:fixed;
@@ -342,24 +341,42 @@ footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:c
   opacity:1;
   visibility:visible;
 }
+
+
+
 .couple-avatar{
+  --scale: var(--avatar-scale-pc);
   position:fixed;
   left:0;
   top:0;
-  width:fit-content;
-  height:fit-content;
+  width:calc(45px + var(--scale) * 1.75px);
+  height:auto;
   pointer-events:none;
   user-select:none;
-  filter:drop-shadow(0 8px 18px rgba(0,0,0,.35));
-  transition:transform .2s cubic-bezier(.22,1,.36,1), opacity .25s ease;
-  will-change:left, top;
+  -webkit-user-select:none;
+  will-change:transform, opacity;
+  backface-visibility:hidden;
+  transition:opacity .25s ease;
 }
+
+.pair-avatar{
+  width:calc(65px + var(--scale) * 2.55px);
+}
+
+@media (max-width: 640px){
+  .couple-avatar{
+    --scale: var(--avatar-scale-mobile);
+  }
+}
+
+
+
 .couple-avatar:active{
   transform:scale(1.07);
 }
 .couple-avatar img{
   display:block;
-  width:clamp(82px, 28vw, 216px); /* Halved from (165px, 56vw, 432px) */
+  width:clamp(82px, 28vw, 216px);
   height:auto;
   pointer-events:auto;
   cursor:grab;
@@ -377,7 +394,7 @@ footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:c
   pointer-events:none;
 }
 .pair-avatar img{
-  width:clamp(120px, 40vw, 304px); /* Halved from (240px, 80vw, 608px) */
+  width:clamp(120px, 40vw, 304px);
   height:auto;
 }
 .separate-btn{
@@ -403,9 +420,7 @@ footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:c
   color:var(--navy);
 }
 
-
-
-/* ===== SEND CONGRATS BUTTON (VISIBLE ONLY IN HERO & GALLERY) ===== */
+/* ===== SEND CONGRATS BUTTON & GPU-OPTIMIZED FALLING FLOWERS ===== */
 #congratsBtn{
   position:fixed;
   left:max(14px,env(safe-area-inset-left));
@@ -431,20 +446,48 @@ footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:c
   pointer-events:auto;
   transform:translateY(0);
 }
-#congratsBtn.show:hover{transform:translateY(-3px);background:var(--gold);color:var(--navy);}
-#congratsBtn.show:active{transform:translateY(0) scale(.97);}
+#congratsBtn.show:hover:not(:disabled){transform:translateY(-3px);background:var(--gold);color:var(--navy);}
+#congratsBtn.show:active:not(:disabled){transform:translateY(0) scale(.97);}
+#congratsBtn:disabled{
+  opacity:.72;
+  cursor:not-allowed;
+  background:var(--blush);
+  color:#7a6a58;
+}
 
-.flower-layer{position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:none;}
-.flower{--size:26px;position:absolute;top:-60px;width:var(--size);height:var(--size);animation:flower-fall var(--fall-duration,4.8s) linear var(--fall-delay,0s) forwards;filter:drop-shadow(0 3px 5px rgba(35,41,70,.12));}
-.flower i{position:absolute;left:50%;top:50%;width:46%;height:46%;border-radius:50% 50% 45% 45%;background:var(--petal,var(--ivory));transform-origin:50% 50%;}
-.flower i:nth-child(1){transform:translate(-50%,-105%) rotate(0deg);}
-.flower i:nth-child(2){transform:translate(10%,-75%) rotate(72deg);}
-.flower i:nth-child(3){transform:translate(-5%,5%) rotate(144deg);}
-.flower i:nth-child(4){transform:translate(-95%,5%) rotate(216deg);}
-.flower i:nth-child(5){transform:translate(-110%,-75%) rotate(288deg);}
-.flower::after{content:"";position:absolute;left:50%;top:50%;width:23%;height:23%;border-radius:50%;background:var(--gold);transform:translate(-50%,-50%);}
-@keyframes flower-fall{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0;}8%{opacity:1;}100%{transform:translate3d(var(--drift,30px),calc(100vh + 100px),0) rotate(var(--spin,540deg));opacity:.9;}}
+.flower-layer{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  overflow:hidden;
+  pointer-events:none;
+  contain:strict;
+}
+.flower{
+  position:absolute;
+  top:-48px;
+  left:0;
+  width:var(--size,24px);
+  height:var(--size,24px);
+  background-repeat:no-repeat;
+  background-size:contain;
+  will-change:transform,opacity;
+  backface-visibility:hidden;
+  animation:flower-fall var(--fall-duration,4.4s) linear var(--fall-delay,0s) forwards;
+}
+/* Pre-rendered single-element SVG flower variants (zero child DOM nodes, zero filter repaints) */
+.flower.f1{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23FFF7E8'%3E%3Cellipse cx='16' cy='7' rx='4.2' ry='6.5'/%3E%3Cellipse cx='24.5' cy='13.2' rx='4.2' ry='6.5' transform='rotate(72 24.5 13.2)'/%3E%3Cellipse cx='21.3' cy='23.2' rx='4.2' ry='6.5' transform='rotate(144 21.3 23.2)'/%3E%3Cellipse cx='10.7' cy='23.2' rx='4.2' ry='6.5' transform='rotate(216 10.7 23.2)'/%3E%3Cellipse cx='7.5' cy='13.2' rx='4.2' ry='6.5' transform='rotate(288 7.5 13.2)'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3.6' fill='%23C7A76C'/%3E%3C/svg%3E");}
+.flower.f2{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23F6E7D8'%3E%3Cellipse cx='16' cy='7' rx='4.2' ry='6.5'/%3E%3Cellipse cx='24.5' cy='13.2' rx='4.2' ry='6.5' transform='rotate(72 24.5 13.2)'/%3E%3Cellipse cx='21.3' cy='23.2' rx='4.2' ry='6.5' transform='rotate(144 21.3 23.2)'/%3E%3Cellipse cx='10.7' cy='23.2' rx='4.2' ry='6.5' transform='rotate(216 10.7 23.2)'/%3E%3Cellipse cx='7.5' cy='13.2' rx='4.2' ry='6.5' transform='rotate(288 7.5 13.2)'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3.6' fill='%23C7A76C'/%3E%3C/svg%3E");}
+.flower.f3{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23C7A76C'%3E%3Cellipse cx='16' cy='7' rx='4.2' ry='6.5'/%3E%3Cellipse cx='24.5' cy='13.2' rx='4.2' ry='6.5' transform='rotate(72 24.5 13.2)'/%3E%3Cellipse cx='21.3' cy='23.2' rx='4.2' ry='6.5' transform='rotate(144 21.3 23.2)'/%3E%3Cellipse cx='10.7' cy='23.2' rx='4.2' ry='6.5' transform='rotate(216 10.7 23.2)'/%3E%3Cellipse cx='7.5' cy='13.2' rx='4.2' ry='6.5' transform='rotate(288 7.5 13.2)'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3.6' fill='%23FFF7E8'/%3E%3C/svg%3E");}
+.flower.f4{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23B46A78'%3E%3Cellipse cx='16' cy='7' rx='4.2' ry='6.5'/%3E%3Cellipse cx='24.5' cy='13.2' rx='4.2' ry='6.5' transform='rotate(72 24.5 13.2)'/%3E%3Cellipse cx='21.3' cy='23.2' rx='4.2' ry='6.5' transform='rotate(144 21.3 23.2)'/%3E%3Cellipse cx='10.7' cy='23.2' rx='4.2' ry='6.5' transform='rotate(216 10.7 23.2)'/%3E%3Cellipse cx='7.5' cy='13.2' rx='4.2' ry='6.5' transform='rotate(288 7.5 13.2)'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3.6' fill='%23FFD166'/%3E%3C/svg%3E");}
+
+@keyframes flower-fall{
+  0%{transform:translate3d(var(--x0,0px),-40px,0) rotate(0deg);opacity:0;}
+  8%{opacity:1;}
+  100%{transform:translate3d(var(--x1,40px),calc(100vh + 80px),0) rotate(var(--spin,540deg));opacity:.88;}
+}
 @media (prefers-reduced-motion:reduce){.flower{animation-duration:.01ms!important;animation-delay:0s!important;}}
+
 #toTop{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:48px;height:48px;border:1.5px solid var(--gold);background:var(--navy);color:var(--gold);font-size:1.15rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:50;border-radius:50%;box-shadow:0 2px 12px rgba(35,41,70,0.08);}
 #toTop.show{opacity:1;pointer-events:auto}
 </style>
@@ -468,10 +511,9 @@ footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:c
 
 <!-- ===== 1. HERO / WE ARE GETTING MARRIED ===== -->
 <header id="hero">
-  <!-- REPLACE: CFG.heroImg (portrait photo of the couple; landscape also works) -->
   <div class="photo" data-img="heroImg" data-alt="Sahithi and Manoj"></div>
   <div class="hero-in">
-    <p class="pre">WE ARE GETTING MARRIED</p>
+    <p class="pre">WE CORDIALLY INVITE YOU TO THE WEDDING OF </p>
     <h1>Sahithi <i>&amp;</i> Manoj</h1>
     <p class="date">10 • 02 • 2027</p>
     <p class="sub">Two families, two hearts, one beautiful journey.</p>
@@ -487,15 +529,13 @@ footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:c
     <p class="lead rv">With the blessings and love of our families, we begin a beautiful new chapter.</p>
     <div class="cards">
       <article class="card rv">
-        <!-- REPLACE: CFG.bridePhoto -->
-        <div class="photo"><img src="bride_p.png?v=20261207" alt="Sahithi" loading="eager" decoding="async"></div>
+        <div class="photo"><img src="bride_p.webp?v=20261207" alt="Sahithi" loading="eager" decoding="async"></div>
         <small>Bride's Family</small><h3 data-t="bride"></h3>
         <p>Daughter of <span data-t="brideParents"></span></p>
       </article>
 
       <article class="card rv">
-        <!-- REPLACE: CFG.groomPhoto -->
-        <div class="photo"><img src="groom_p.png?v=20261207" alt="Manoj" loading="eager" decoding="async"></div>
+        <div class="photo"><img src="groom_p.webp?v=20261207" alt="Manoj" loading="eager" decoding="async"></div>
         <small>Groom's Family</small><h3 data-t="groom"></h3>
         <p>Son of <span data-t="groomParents"></span></p>
       </article>
@@ -520,7 +560,8 @@ footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:c
         <dt>Address</dt><dd data-t="address"></dd>
       </dl>
       <div class="btns">
-        <a class="btn" id="mapBtn" target="_blank" rel="noopener">GET LOCATION</a>
+        <a class="btn" id="mapBtn" target="_blank" rel="noopener">GET DIRECTIONS</a>
+        <a class="btn" id="calendarBtn" href="#">ADD TO CALENDAR</a>
       </div>
     </div>
   </div>
@@ -531,7 +572,6 @@ footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:c
   <div class="wrap">
     <h2 class="rv">Our Moments</h2>
     <p class="lead rv">A few memories we treasure.</p>
-    <!-- REPLACE: CFG.gallery (add or remove paths freely) -->
     <div class="grid" id="grid"></div>
   </div>
 </section>
@@ -589,16 +629,15 @@ footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:c
 /* ===== CONFIG — EDIT HERE ===================================== */
 const CFG = {
   bride: "Sahithi", groom: "Manoj",
-  dateISO: "2027-02-10", timeISO: "00:00",   // countdown in Asia/Kolkata; set the real time (24h) when known
-  weddingTime: "10:00 AM",
+  dateISO: "2027-02-10", timeISO: "12:07",   // 12:07 PM Asia/Kolkata
+  weddingTime: "12:07 PM",
   venue: "Swarna Bharathi Kalyanamandapam", address: "Khammam, Telangana",
   brideParents: "Para Srinivasa Rao & Para Nagamani",
   groomParents: "[Father's Name] & [Mother's Name]",
-  mapsUrl: "https://share.google/I9JanG9RF2o79JqFX",
-  // PHOTOS: placeholders below come from picsum.photos. Replace with your own files, e.g. "assets/hero.jpg"
+  mapsUrl: "https://maps.app.goo.gl/H1o2SUJd2u3mzGJ99",
   heroImg:    "https://picsum.photos/seed/wedding-hero/1400/1800",
-  bridePhoto: "bride_p.png?v=20261207",
-  groomPhoto: "groom_p.png?v=20261207",
+  bridePhoto: "bride_p.webp?v=20261207",
+  groomPhoto: "groom_p.webp?v=20261207",
   gallery: [
     "sahi.jpeg",
     "sahi2.jpeg",
@@ -626,6 +665,26 @@ $('#grid').innerHTML = CFG.gallery.map((src, i) =>
   `<div class="photo"><img src="${src}" alt="Moment ${i + 1}" loading="eager" decoding="async"></div>`
 ).join('');
 if (CFG.mapsUrl) $('#mapBtn').href = CFG.mapsUrl; else $('#mapBtn').hidden = true;
+$('#calendarBtn').addEventListener('click', event => {
+  event.preventDefault();
+  const date = CFG.dateISO.replace(/-/g, '');
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const ics = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sahithi and Manoj//Wedding//EN',
+    'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', `UID:sahithi-manoj-${CFG.dateISO}@wedding`,
+    `DTSTAMP:${stamp}`, `DTSTART;TZID=Asia/Kolkata:${date}T120700`,
+    `DTEND;TZID=Asia/Kolkata:${date}T130700`,
+    `SUMMARY:${CFG.bride} & ${CFG.groom} Wedding`,
+    `LOCATION:${CFG.venue}, ${CFG.address}`, 'END:VEVENT', 'END:VCALENDAR'
+  ].join('\r\n');
+  const file = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(file);
+  const download = document.createElement('a');
+  download.href = url;
+  download.download = 'Sahithi-Manoj-Wedding.ics';
+  download.click();
+  URL.revokeObjectURL(url);
+});
 
 /* ===== COUNTDOWN (Asia/Kolkata, +05:30) ======================= */
 const target = new Date(`${CFG.dateISO}T${CFG.timeISO}:00+05:30`).getTime();
@@ -654,7 +713,19 @@ openInvitation.addEventListener('click', () => {
   }, 1300);
 });
 
-/* ===== SEND CONGRATS: FALLING FLOWERS & SECTION VISIBILITY ==== */
+
+
+
+
+
+
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Enter' || event.repeat || !invitationCover.isConnected || openInvitation.disabled) return;
+  event.preventDefault();
+  openInvitation.click();
+});
+
+/* ===== SEND CONGRATS: STACKING FLOWERS (7 BURSTS + COOLDOWN) == */
 const congratsBtn = $('#congratsBtn');
 const visibleSections = new Set();
 
@@ -671,34 +742,95 @@ const congratsObserver = new IntersectionObserver(entries => {
   if (sec) congratsObserver.observe(sec);
 });
 
-function sendCongrats() {
-  const existing = $('.flower-layer');
-  if (existing) existing.remove();
 
-  const layer = document.createElement('div');
-  layer.className = 'flower-layer';
-  document.body.appendChild(layer);
 
-  const petals = ['#FFF7E8', '#F6E7D8', '#C7A76C', '#B46A78'];
-  for (let i = 0; i < 42; i++) {
+
+
+// Persistent flower container so previous flowers keep falling uninterrupted
+const flowerLayer = document.createElement('div');
+flowerLayer.className = 'flower-layer';
+flowerLayer.setAttribute('aria-hidden', 'true');
+document.body.appendChild(flowerLayer);
+
+const FLOWER_CLASSES = ['f1', 'f2', 'f3', 'f4'];
+const MAX_BURSTS = 7;
+const COOLDOWN_SECONDS = 5;
+const FLOWERS_PER_BURST = 26;
+
+let burstCount = 0;
+let isCoolingDown = false;
+let labelResetTimer = null;
+
+function spawnFlowerBatch(count = FLOWERS_PER_BURST) {
+  const frag = document.createDocumentFragment();
+  const vw = window.innerWidth;
+
+  for (let i = 0; i < count; i++) {
     const flower = document.createElement('span');
-    flower.className = 'flower';
-    flower.setAttribute('aria-hidden', 'true');
-    flower.innerHTML = '<i></i><i></i><i></i><i></i><i></i>';
-    flower.style.left = `${Math.random() * 100}vw`;
-    flower.style.setProperty('--size', `${18 + Math.random() * 24}px`);
-    flower.style.setProperty('--petal', petals[Math.floor(Math.random() * petals.length)]);
-    flower.style.setProperty('--fall-duration', `${3.8 + Math.random() * 3}s`);
-    flower.style.setProperty('--fall-delay', `${Math.random() * 1.2}s`);
-    flower.style.setProperty('--drift', `${-120 + Math.random() * 240}px`);
-    flower.style.setProperty('--spin', `${360 + Math.random() * 720}deg`);
-    layer.appendChild(flower);
+    const variant = FLOWER_CLASSES[Math.floor(Math.random() * FLOWER_CLASSES.length)];
+    flower.className = `flower ${variant}`;
+
+    const startX = Math.random() * vw;
+    const endX = startX + (-110 + Math.random() * 220);
+    const duration = 3.6 + Math.random() * 2.4;
+    const delay = Math.random() * 0.9;
+
+    flower.style.setProperty('--size', `${18 + Math.random() * 18}px`);
+    flower.style.setProperty('--x0', `${startX.toFixed(1)}px`);
+    flower.style.setProperty('--x1', `${endX.toFixed(1)}px`);
+    flower.style.setProperty('--fall-duration', `${duration.toFixed(2)}s`);
+    flower.style.setProperty('--fall-delay', `${delay.toFixed(2)}s`);
+    flower.style.setProperty('--spin', `${360 + Math.floor(Math.random() * 540)}deg`);
+
+    // Self-cleanup once each individual flower finishes falling
+    flower.addEventListener('animationend', () => flower.remove(), { once: true });
+    setTimeout(() => { if (flower.isConnected) flower.remove(); }, (duration + delay + 0.5) * 1000);
+
+    frag.appendChild(flower);
   }
 
-  congratsBtn.textContent = 'CONGRATS SENT';
-  setTimeout(() => { congratsBtn.textContent = 'SEND CONGRATS'; }, 2200);
-  setTimeout(() => layer.remove(), 8200);
+  flowerLayer.appendChild(frag);
 }
+
+function startCooldown() {
+  isCoolingDown = true;
+  congratsBtn.disabled = true;
+  clearTimeout(labelResetTimer);
+
+  let remaining = COOLDOWN_SECONDS;
+  congratsBtn.textContent = `COOLDOWN (${remaining}s)`;
+
+  const interval = setInterval(() => {
+    remaining -= 1;
+    if (remaining > 0) {
+      congratsBtn.textContent = `COOLDOWN (${remaining}s)`;
+    } else {
+      clearInterval(interval);
+      burstCount = 0;
+      isCoolingDown = false;
+      congratsBtn.disabled = false;
+      congratsBtn.textContent = 'SEND CONGRATS';
+    }
+  }, 1000);
+}
+
+function sendCongrats() {
+  if (isCoolingDown) return;
+
+  burstCount += 1;
+  spawnFlowerBatch();
+
+  if (burstCount >= MAX_BURSTS) {
+    startCooldown();
+  } else {
+    congratsBtn.textContent = `CONGRATS SENT (${burstCount}/${MAX_BURSTS})`;
+    clearTimeout(labelResetTimer);
+    labelResetTimer = setTimeout(() => {
+      if (!isCoolingDown) congratsBtn.textContent = 'SEND CONGRATS';
+    }, 1800);
+  }
+}
+
 congratsBtn.addEventListener('click', sendCongrats);
 
 /* ===== DRAGGABLE BRIDE & GROOM AVATARS (COUNTDOWN TO FOOTER) === */
@@ -790,7 +922,7 @@ congratsBtn.addEventListener('click', sendCongrats);
     pos.pair = clampPosition(pairEl, midX - 15, midY - 15);
     renderPositions();
 
-    sendCongrats();
+    spawnFlowerBatch();
   }
 
   function separateAvatars() {
@@ -877,8 +1009,6 @@ $$('.rv').forEach(el => io.observe(el));
 const toTop = $('#toTop');
 addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > innerHeight), { passive: true });
 toTop.addEventListener('click', () => scrollTo({ top: 0 }));
-
-
 </script>
 </body>
 </html>
