@@ -490,6 +490,10 @@ footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:c
 
 #toTop{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:48px;height:48px;border:1.5px solid var(--gold);background:var(--navy);color:var(--gold);font-size:1.15rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:50;border-radius:50%;box-shadow:0 2px 12px rgba(35,41,70,0.08);}
 #toTop.show{opacity:1;pointer-events:auto}
+@media (max-width:640px){#toTop{display:none!important}}
+#musicToggle{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 60px);width:44px;height:44px;border:1.5px solid var(--gold);border-radius:50%;background:var(--navy);color:var(--gold);font:600 1rem var(--sans);cursor:pointer;z-index:52;box-shadow:0 2px 12px rgba(35,41,70,.16);opacity:0;pointer-events:none;transition:opacity .3s,transform .2s}
+body.revealed #musicToggle{opacity:1;pointer-events:auto}
+#musicToggle:hover{transform:scale(1.06)}
 </style>
 </head>
 <body class="invitation-lock">
@@ -560,8 +564,8 @@ footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:c
         <dt>Address</dt><dd data-t="address"></dd>
       </dl>
       <div class="btns">
-        <a class="btn" id="mapBtn" target="_blank" rel="noopener">GET DIRECTIONS</a>
-        <a class="btn" id="calendarBtn" href="#">ADD TO CALENDAR</a>
+        <a class="btn" id="mapBtn" href="#">GET DIRECTIONS</a>
+        <a class="btn" id="calendarBtn" href="#" target="_blank" rel="noopener">ADD TO CALENDAR</a>
       </div>
     </div>
   </div>
@@ -622,6 +626,8 @@ footer.main-footer .quote{font-family:var(--serif);font-style:italic;font-size:c
   </div>
 </div>
 
+<audio id="backgroundMusic" src="bgm.mp3" preload="auto" loop></audio>
+<button id="musicToggle" type="button" aria-label="Play background music" title="Play background music">&#9654;</button>
 <button id="congratsBtn" class="show" type="button" aria-label="Send congratulations">SEND CONGRATS</button>
 <button id="toTop" aria-label="Back to top">↑</button>
 
@@ -665,27 +671,17 @@ $('#grid').innerHTML = CFG.gallery.map((src, i) =>
   `<div class="photo"><img src="${src}" alt="Moment ${i + 1}" loading="eager" decoding="async"></div>`
 ).join('');
 if (CFG.mapsUrl) $('#mapBtn').href = CFG.mapsUrl; else $('#mapBtn').hidden = true;
-$('#calendarBtn').addEventListener('click', event => {
-  event.preventDefault();
-  const date = CFG.dateISO.replace(/-/g, '');
-  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const ics = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sahithi and Manoj//Wedding//EN',
-    'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', `UID:sahithi-manoj-${CFG.dateISO}@wedding`,
-    `DTSTAMP:${stamp}`, `DTSTART;TZID=Asia/Kolkata:${date}T120700`,
-    `DTEND;TZID=Asia/Kolkata:${date}T130700`,
-    `SUMMARY:${CFG.bride} & ${CFG.groom} Wedding`,
-    `LOCATION:${CFG.venue}, ${CFG.address}`, 'END:VEVENT', 'END:VCALENDAR'
-  ].join('\r\n');
-  const file = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-  const url = URL.createObjectURL(file);
-  const download = document.createElement('a');
-  download.href = url;
-  download.download = 'Sahithi-Manoj-Wedding.ics';
-  download.click();
-  URL.revokeObjectURL(url);
-});
-
+const calendarDates = `${CFG.dateISO.replace(/-/g, '')}T120700/${CFG.dateISO.replace(/-/g, '')}T130700`;
+const calendarUrl = new URL('https://calendar.google.com/calendar/render');
+calendarUrl.search = new URLSearchParams({
+  action: 'TEMPLATE',
+  text: `${CFG.bride} & ${CFG.groom} Wedding`,
+  dates: calendarDates,
+  ctz: 'Asia/Kolkata',
+  details: `Wedding ceremony at ${CFG.venue}.`,
+  location: `${CFG.venue}, ${CFG.address}`
+}).toString();
+$('#calendarBtn').href = calendarUrl.toString();
 /* ===== COUNTDOWN (Asia/Kolkata, +05:30) ======================= */
 const target = new Date(`${CFG.dateISO}T${CFG.timeISO}:00+05:30`).getTime();
 function tick() {
@@ -695,10 +691,50 @@ function tick() {
 }
 tick(); setInterval(tick, 1000);
 
+const backgroundMusic = $('#backgroundMusic');
+const musicToggle = $('#musicToggle');
+let musicFadeFrame = 0;
+function fadeMusicIn() {
+  cancelAnimationFrame(musicFadeFrame);
+  backgroundMusic.volume = 0;
+  const fadeStarted = performance.now();
+  const fadeDuration = 1800;
+  function step(now) {
+    if (backgroundMusic.paused) return;
+    const progress = Math.min(1, (now - fadeStarted) / fadeDuration);
+    backgroundMusic.volume = progress;
+    if (progress < 1) musicFadeFrame = requestAnimationFrame(step);
+  }
+  musicFadeFrame = requestAnimationFrame(step);
+}
+function startBackgroundMusic() {
+  backgroundMusic.volume = 0;
+  backgroundMusic.play().then(() => {
+    fadeMusicIn();
+    musicToggle.innerHTML = '&#10074;&#10074;';
+    musicToggle.setAttribute('aria-label', 'Pause background music');
+    musicToggle.title = 'Pause background music';
+  }).catch(() => {
+    musicToggle.innerHTML = '&#9654;';
+    musicToggle.setAttribute('aria-label', 'Play background music');
+  });
+}
+musicToggle.addEventListener('click', () => {
+  if (backgroundMusic.paused) {
+    startBackgroundMusic();
+  } else {
+    backgroundMusic.pause();
+    cancelAnimationFrame(musicFadeFrame);
+    musicToggle.innerHTML = '&#9654;';
+    musicToggle.setAttribute('aria-label', 'Play background music');
+    musicToggle.title = 'Play background music';
+  }
+});
 /* ===== OPENING SCROLL SWIPE-OUT & HERO REVEAL ================= */
 const invitationCover = $('#invitationCover');
 const openInvitation = $('#openInvitation');
 openInvitation.addEventListener('click', () => {
+  startBackgroundMusic();
   openInvitation.disabled = true;
   invitationCover.classList.add('opening');
   document.body.classList.add('revealed');
